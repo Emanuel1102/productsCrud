@@ -1,0 +1,16 @@
+<section>
+
+    <h2>Pagina principal de productos</h2>
+
+    <app-product-form/>
+
+    <div class="m-1 p-1 bg-gray-100">
+        @for (product of products(); track product.id ) {
+            <app-product-card [product]="product"/>
+        }@empty{
+            <div class="text-center">Nada para mostrar</div>
+        }
+    </div>
+
+
+</section>
