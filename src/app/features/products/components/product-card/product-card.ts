@@ -1,4 +1,4 @@
-import { Component, input } from '@angular/core';
+import { Component, input, output } from '@angular/core';
 import { Product } from '../../interfaces/products.interface';
 
 @Component({
@@ -10,5 +10,11 @@ import { Product } from '../../interfaces/products.interface';
 export class ProductCard {
 
   readonly product = input.required<Product>()
+
+  readonly emitId = output<number>()
+
+  emitID(){
+    this.emitId.emit(this.product().id)
+  }
 
 }

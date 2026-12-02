@@ -17,6 +17,13 @@ export class Products {
     {id:3, name:'Monitor'}
   ])
 
+  receiveIdToRemove(id:number){
+    this.products.update(currentProducts=> {
+      const productIndex = currentProducts.findIndex(product => product.id === id)
+      currentProducts.splice(productIndex, 1)
+      return currentProducts
+    });
+  }
 
 
 }
