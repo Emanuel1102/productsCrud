@@ -1,4 +1,4 @@
-import { Component } from '@angular/core';
+import { Component, ElementRef, output, viewChild } from '@angular/core';
 
 @Component({
   imports: [],
@@ -6,4 +6,15 @@ import { Component } from '@angular/core';
   styles: ``,
   templateUrl: './product-form.html',
 })
-export class ProductForm {}
+export class ProductForm {
+
+  readonly input = viewChild<ElementRef<HTMLInputElement>>('input')
+
+  readonly productName = output<string>()
+
+  handleSubmit(e:Event){
+    e.preventDefault()
+    const productName = this.input()?.nativeElement.value
+    console.log(productName);
+  }
+}
