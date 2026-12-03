@@ -1,5 +1,6 @@
 <article class="hover:bg-gray-50 transition mt-1 p-2 border border-gray-300 bg-gray-100">
     <h3>tarjeta de producto</h3>
     <p>Producto # {{ product().id }} : {{ product().name }}</p>
-    <button (click)="emitID()" class="bg-red-500 text-white p-1 rounded hover:bg-red-400 hover:cursor-pointer">Eliminar</button>
+    <button (click)="emitID()" class="bg-red-500 text-white p-1 rounded hover:bg-red-400 hover:cursor-pointer mr-2  ">Eliminar</button>
+    <button (click)="pending()" class="bg-blue-500 text-white p-1 rounded hover:bg-blue-400 hover:cursor-pointer">Editar</button>
 </article>

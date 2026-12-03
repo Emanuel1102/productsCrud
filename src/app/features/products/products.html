@@ -5,7 +5,7 @@
     <app-product-form/>
 
     <div class="m-1 p-1 bg-gray-100">
-        @for (product of products(); track product.id ) {
+        @for (product of products.products(); track product.id ) {
             <app-product-card (emitId)="receiveIdToRemove($event)" [product]="product"/>
         }@empty{
             <div class="text-center">Nada para mostrar</div>

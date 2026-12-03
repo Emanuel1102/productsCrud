@@ -1,4 +1,6 @@
-import { Component, ElementRef, output, viewChild } from '@angular/core';
+import { Component, ElementRef, inject, input, output, viewChild } from '@angular/core';
+import { Product } from '../../interfaces/products.interface';
+import { ProductsService } from '../../services/products.service';
 
 @Component({
   imports: [],
@@ -8,13 +10,27 @@ import { Component, ElementRef, output, viewChild } from '@angular/core';
 })
 export class ProductForm {
 
+  protected readonly productsService = inject(ProductsService)
+
   readonly input = viewChild<ElementRef<HTMLInputElement>>('input')
+  readonly form = viewChild<ElementRef<HTMLFormElement>>('form')
 
-  readonly productName = output<string>()
-
-  handleSubmit(e:Event){
+  addProduct(e:Event){
     e.preventDefault()
+    
     const productName = this.input()?.nativeElement.value
-    console.log(productName);
+
+    const [lastProduct] = this.productsService.products().slice(-1)
+
+    const newProduct:Product = {
+      id: lastProduct ? lastProduct.id+1 : 1 ,
+      name:productName
+    }
+
+    this.productsService.addProduct(newProduct)
+
+    this.form()?.nativeElement.reset()
+
   }
+
 }

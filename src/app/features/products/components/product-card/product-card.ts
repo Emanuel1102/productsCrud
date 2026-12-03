@@ -1,5 +1,6 @@
-import { Component, input, output } from '@angular/core';
+import { Component, inject, input, output } from '@angular/core';
 import { Product } from '../../interfaces/products.interface';
+import { ProductsService } from '../../services/products.service';
 
 @Component({
   imports: [],
@@ -15,6 +16,10 @@ export class ProductCard {
 
   emitID(){
     this.emitId.emit(this.product().id)
+  }
+
+  pending(){
+    alert('funcionalidad pendiente');
   }
 
 }
